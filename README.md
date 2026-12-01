@@ -31,7 +31,7 @@ Every feature is rescaled to a whole number from 0 to 127 so that it looks like 
 
 ![How Fixora works](results/figures/fig0_fixora_workflow.png)
 
-### The Full Pipeline, A to Z
+### The Full Pipeline:
 
 **Step 1 · Load the data**
 UCI datasets → loaded through scikit-learn → Digits, Breast Cancer and Wine
