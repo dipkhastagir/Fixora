@@ -1,0 +1,4 @@
+Dataset,Parameters,Float32 bytes,Fixora int8 bytes
+Digits,2410,9640,2410
+Cancer,1058,4232,1058
+Wine,547,2188,547
