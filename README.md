@@ -33,34 +33,34 @@ Every feature is rescaled to a whole number from 0 to 127 so that it looks like 
 
 ### The Full Pipeline:
 
-**Step 1 · Load the data**
+**Step 1. Load the data**
 UCI datasets → loaded through scikit-learn → Digits, Breast Cancer and Wine
 
-**Step 2 · Convert to sensor codes**
+**Step 2. Convert to sensor codes**
 Raw features → min-max scaling → whole numbers from 0 to 127 → saved as CSV in `data/`
 
-**Step 3 · Compile the trainer**
+**Step 3. Compile the trainer**
 `src/fixora.cpp` → `g++ -O2 -std=c++17` → `build/fixora`
 
-**Step 4 · Split the data**
+**Step 4. Split the data**
 Each dataset → stratified 80/20 split → repeated with five fixed seeds
 
-**Step 5 · Train with integers only** (30 epochs, one sample at a time)
+**Step 5. Train with integers only** (30 epochs, one sample at a time)
 Read one sample → forward pass → softmax → backprop → rounded update → next sample
 
-**Step 6 · Test the model**
+**Step 6. Test the model**
 Trained model → predict every test sample → count the mistakes
 
-**Step 7 · Run the full sweep**
+**Step 7. Run the full sweep**
 3 datasets × 5 methods × 12 learning rate shifts → 180 runs of steps 4 to 6
 
-**Step 8 · Save raw results**
+**Step 8. Save raw results**
 Program output → `results/tables/sweep_raw.csv` and `curves_digits_L11.csv`
 
-**Step 9 · Build the tables**
+**Step 9. Build the tables**
 Raw results → Table 1 (errors), Table 2 (accuracy per shift), Table 3 (model memory)
 
-**Step 10 · Draw the figures**
+**Step 10. Draw the figures**
 Tables → pipeline diagram, workflow diagram and result plots in `results/figures/`
 
 ### Inside One Training Step
